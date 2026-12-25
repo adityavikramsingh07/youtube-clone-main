@@ -1,70 +1,64 @@
-# Getting Started with Create React App
+# Video Browser
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A web app to search and watch videos with the YouTube Data API. It works right away with demo videos, and shows real ones when you add a free API key.
 
-## Available Scripts
+![Tests](https://github.com/adityavikramsingh07/youtube-clone-main/actions/workflows/tests.yml/badge.svg)
 
-In the project directory, you can run:
+![Home page with a search box and a grid of videos](docs/home.png)
 
-### `npm start`
+## What it does
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Popular videos, search, and a page to watch each video
+- Loads more videos as you scroll
+- Works on phones and computers, and with the keyboard
+- Clear messages when there are no results, no internet, or the daily limit is used up
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Run it
 
-### `npm test`
+You need Node.js 20.11 or newer.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+git clone https://github.com/adityavikramsingh07/youtube-clone-main.git
+cd youtube-clone-main
+npm install
+npm run build
+npm start
+```
 
-### `npm run build`
+Open http://localhost:3000. Without a key you see 12 made-up demo videos.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+**To see real videos:** turn on the [YouTube Data API](https://console.cloud.google.com/apis/library/youtube.googleapis.com), create an API key, and save it in a file called `.env`:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```
+YOUTUBE_API_KEY=your-key
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## How it works
 
-### `npm run eject`
+```
+browser  ->  Express server  ->  YouTube Data API
+             keeps the key
+             saves results for 10 minutes
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+**The key stays on the server.** In my first version the browser called YouTube directly, so any visitor could copy the key from the page. A `.env` file does not help there, because the build puts its value into the JavaScript.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+**Results are saved for 10 minutes.** One search uses 100 of the 10,000 free units per day, so repeating a search should not cost anything.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Work on it
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm start          # server on port 3000
+npm run dev        # web page with live reload on http://localhost:5173
+npm test           # uses a fake YouTube, so it needs no key
+```
 
-## Learn More
+```
+server/youtube.js   talks to YouTube and saves results
+server/demo.js      demo videos
+server/app.js       web API
+src/main.jsx        pages
+src/format.js       "1.2M" and "3 weeks ago"
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Built with React, Vite, Node.js and Express. This is a learning project, not made by or connected to YouTube.
